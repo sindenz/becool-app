@@ -1,0 +1,22 @@
+.nav {
+  display: flex;
+  align-items: flex-start;
+  padding: 20px;
+  background: var(--surface);
+  width: 388px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.item {
+  width: 116px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: color 0.15s ease;
+}
+
+.item.active {
+  font-weight: 600;
+  color: var(--accent-blue);
+}

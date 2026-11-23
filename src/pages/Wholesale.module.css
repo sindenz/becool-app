@@ -1,0 +1,413 @@
+/* Grosir — Figma node 7:35180 (kanvas 390px). */
+.phone {
+  width: var(--page-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--page-bg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--surface);
+  width: 390px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  line-height: 1.3;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  line-height: 1.45;
+}
+
+.breadcrumb:hover {
+  color: var(--accent-blue);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px;
+  width: 100%;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Akun usaha */
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: var(--highlight);
+  border-radius: 14px;
+  width: 100%;
+}
+
+.accountName {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.accountStatus {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-blue);
+}
+
+/* Panduan grosir */
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.guideTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.guideSteps {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+/* Kartu putih bernomor */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border-radius: 14px;
+  width: 100%;
+}
+
+.cardTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Item produk grosir */
+.productItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.productName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.productSpec {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.productPrice {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+/* Head item: nama + tombol hapus */
+.productHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.removeBtn {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d23b3b;
+  flex-shrink: 0;
+}
+
+.removeBtn:hover {
+  text-decoration: underline;
+}
+
+/* Pengatur jumlah box */
+.boxStepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepBtn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.stepBtn:hover:not(:disabled) {
+  background: var(--highlight);
+  border-color: var(--accent-blue);
+}
+
+.stepBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.boxValue {
+  min-width: 90px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Dokumen opsional */
+.docBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--highlight);
+  border-radius: 10px;
+}
+
+.docTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.docSub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.uploadBtn {
+  width: 100%;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px dashed var(--accent-blue);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  text-align: center;
+  transition: background 0.15s ease;
+}
+
+.uploadBtn:hover {
+  background: #f3f5ff;
+}
+
+.docHint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Jadwal pengiriman */
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.note {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Tambah produk */
+.addProduct {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.addSelect {
+  width: 100%;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px dashed var(--accent-blue);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-blue);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.addSelect:focus {
+  outline: none;
+  border-style: solid;
+}
+
+/* Date picker tanggal kirim */
+.dateInput {
+  width: 100%;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.dateInput:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+/* Chip pilihan tanggal / waktu */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent-blue);
+}
+
+.chipActive {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+/* Ringkasan pengajuan */
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.summaryStrong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Ajukan pesanan */
+.submitBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.primaryBtn {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent-blue);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  transition: filter 0.15s ease;
+}
+
+.primaryBtn:hover {
+  filter: brightness(0.94);
+}
+
+.primaryBtn:active {
+  filter: brightness(0.88);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.disclaimer {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.ghostBtn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  transition: background 0.15s ease;
+}
+
+.ghostBtn:hover {
+  background: var(--surface);
+}

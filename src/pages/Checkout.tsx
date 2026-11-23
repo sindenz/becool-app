@@ -1,0 +1,157 @@
+import {
+  type CartItem,
+  formatRupiah,
+  SHIPPING_COST,
+  COLD_PACK_COST,
+} from '../data/products'
+import styles from './Checkout.module.css'
+
+interface CheckoutProps {
+  items: CartItem[]
+  onBack?: () => void
+  onEditCart?: () => void
+  onPlaceOrder?: (total: number) => void
+}
+
+export default function Checkout({
+  items,
+  onBack,
+  onEditCart,
+  onPlaceOrder,
+}: CheckoutProps) {
+  const totalQty = items.reduce((s, it) => s + it.qty, 0)
+  const subtotal = items.reduce((s, it) => s + it.subtotal, 0)
+  const total = subtotal + SHIPPING_COST + COLD_PACK_COST
+
+  return (
+    <div className={styles.phone}>
+      <header className={styles.header}>
+        <span className={styles.logo}>BeCool</span>
+        <button type="button" className={styles.breadcrumb} onClick={onBack}>
+          ← Belanja / Checkout
+        </button>
+      </header>
+
+      <main className={styles.content}>
+        <h1 className={styles.title}>Selesaikan pesanan</h1>
+        <p className={styles.subtitle}>
+          Cek belanjaan, alamat, dan pembayaran dalam satu halaman.
+        </p>
+
+        {/* 1. Cek belanjaan */}
+        <section className={styles.card}>
+          <h2 className={styles.cardTitle}>1. Cek belanjaan</h2>
+          <p className={styles.orderMetaTop}>
+            {items.length} produk • {totalQty} kemasan
+          </p>
+          {items.map((item) => (
+            <div key={item.product.id} className={styles.orderRow}>
+              <div className={styles.thumb}>
+                <img
+                  src={item.product.image}
+                  alt={item.product.detailName ?? item.product.name}
+                />
+              </div>
+              <div className={styles.orderInfo}>
+                <p className={styles.orderName}>
+                  {item.product.detailName ?? item.product.name}
+                </p>
+                <p className={styles.orderMeta}>
+                  {item.qty} kemasan × {formatRupiah(item.unitPrice)}
+                </p>
+                <p className={styles.orderPrice}>
+                  {formatRupiah(item.subtotal)}
+                </p>
+              </div>
+            </div>
+          ))}
+          <button type="button" className={styles.link} onClick={onEditCart}>
+            Ubah produk atau jumlah
+          </button>
+        </section>
+
+        {/* 2. Alamat penerima */}
+        <section className={styles.card}>
+          <h2 className={styles.cardTitle}>2. Alamat penerima</h2>
+          <p className={styles.addrName}>Nadia Putri • 0812 3456 7890</p>
+          <p className={styles.addrText}>
+            Jl. Kayu Putih Raya No. 18, Pulo Gadung, Jakarta Timur 13260
+          </p>
+          <button type="button" className={styles.secondaryBtn}>
+            Ubah alamat
+          </button>
+        </section>
+
+        {/* 3. Pilih pengiriman */}
+        <section className={styles.card}>
+          <h2 className={styles.cardTitle}>3. Pilih pengiriman</h2>
+          <div className={styles.option}>
+            <p className={styles.optionTitle}>● Pengiriman dingin instan</p>
+            <p className={styles.optionMeta}>Hari ini • Estimasi tiba 2 jam</p>
+            <p className={styles.optionPrice}>{formatRupiah(SHIPPING_COST)}</p>
+          </div>
+          <p className={styles.note}>Produk dikirim dengan kemasan dingin.</p>
+        </section>
+
+        {/* 4. Pilih pembayaran */}
+        <section className={styles.card}>
+          <h2 className={styles.cardTitle}>4. Pilih pembayaran</h2>
+          <div className={styles.option}>
+            <p className={styles.optionTitle}>● BCA Virtual Account</p>
+            <p className={styles.optionMeta}>
+              Transfer melalui aplikasi atau ATM BCA.
+            </p>
+          </div>
+          <p className={styles.note}>
+            Petunjuk pembayaran muncul setelah pesanan dibuat.
+          </p>
+        </section>
+
+        {/* Ringkasan pembayaran */}
+        <section className={styles.card}>
+          <h2 className={styles.cardTitle}>Ringkasan pembayaran</h2>
+          <div className={styles.summaryRow}>
+            <span>Subtotal produk</span>
+            <span>{formatRupiah(subtotal)}</span>
+          </div>
+          <div className={styles.summaryRow}>
+            <span>Ongkir dingin</span>
+            <span>{formatRupiah(SHIPPING_COST)}</span>
+          </div>
+          <div className={styles.summaryRow}>
+            <span>Kemasan dingin</span>
+            <span>{formatRupiah(COLD_PACK_COST)}</span>
+          </div>
+          <div className={styles.divider} />
+          <div className={styles.totalRow}>
+            <span>Total bayar</span>
+            <span className={styles.totalValue}>{formatRupiah(total)}</span>
+          </div>
+        </section>
+
+        {/* Buat pesanan */}
+        <section className={styles.orderBlock}>
+          <button
+            type="button"
+            className={styles.primaryBtn}
+            onClick={() => onPlaceOrder?.(total)}
+          >
+            Buat pesanan • {formatRupiah(total)}
+          </button>
+          <p className={styles.disclaimer}>
+            Dengan melanjutkan, Anda menyetujui syarat belanja BeCool.
+          </p>
+        </section>
+
+        {/* Langkah berikutnya */}
+        <section className={styles.nextSteps}>
+          <h3 className={styles.nextTitle}>Setelah pesan, apa selanjutnya?</h3>
+          <p className={styles.nextText}>
+            Ikuti petunjuk pembayaran yang ditampilkan. Pesanan diproses setelah
+            pembayaran terkonfirmasi.
+          </p>
+        </section>
+      </main>
+    </div>
+  )
+}

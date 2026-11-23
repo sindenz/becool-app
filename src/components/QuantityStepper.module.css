@@ -1,0 +1,48 @@
+/* Pengatur jumlah — Figma node 23:114 (− 54×47 | nilai 180×47 | + 54×47). */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 314px;
+}
+
+.btn {
+  width: 54px;
+  height: 47px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--highlight);
+  border-color: var(--accent-blue);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.value {
+  flex: 1;
+  height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}

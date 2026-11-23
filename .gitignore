@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vite
+.DS_Store
+
+# Log dev server sementara
+.vite-dev.log
+.vite-dev.log.err
