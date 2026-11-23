@@ -8,3 +8,6 @@ dist-ssr
 # Log dev server sementara
 .vite-dev.log
 .vite-dev.log.err
+
+# Cache build TypeScript
+*.tsbuildinfo
