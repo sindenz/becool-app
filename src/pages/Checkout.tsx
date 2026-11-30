@@ -1,20 +1,40 @@
+import { useState } from 'react'
 import {
   type CartItem,
   formatRupiah,
   SHIPPING_COST,
   COLD_PACK_COST,
 } from '../data/products'
+import AddressMapPicker, {
+  type PickedAddress,
+} from '../components/AddressMapPicker'
 import styles from './Checkout.module.css'
 
 interface CheckoutProps {
   items: CartItem[]
+  initialAddress?: string
   onBack?: () => void
   onEditCart?: () => void
   onPlaceOrder?: (total: number) => void
 }
 
+// Pilihan metode pembayaran.
+interface PayMethod {
+  id: string
+  name: string
+  desc: string
+}
+const PAYMENT_METHODS: PayMethod[] = [
+  { id: 'bca-va', name: 'BCA Virtual Account', desc: 'Transfer melalui aplikasi atau ATM BCA.' },
+  { id: 'qris', name: 'QRIS', desc: 'Scan kode QR dari aplikasi bank atau e-wallet apa pun.' },
+  { id: 'gopay', name: 'GoPay', desc: 'Bayar dari saldo GoPay di aplikasi Gojek.' },
+  { id: 'ovo', name: 'OVO', desc: 'Bayar dari saldo OVO.' },
+  { id: 'dana', name: 'DANA', desc: 'Bayar dari saldo DANA.' },
+]
+
 export default function Checkout({
   items,
+  initialAddress,
   onBack,
   onEditCart,
   onPlaceOrder,
@@ -22,6 +42,14 @@ export default function Checkout({
   const totalQty = items.reduce((s, it) => s + it.qty, 0)
   const subtotal = items.reduce((s, it) => s + it.subtotal, 0)
   const total = subtotal + SHIPPING_COST + COLD_PACK_COST
+
+  const [address, setAddress] = useState<string>(
+    initialAddress ||
+      'Jl. Kayu Putih Raya No. 18, Pulo Gadung, Jakarta Timur 13260',
+  )
+  const [coords, setCoords] = useState<PickedAddress | null>(null)
+  const [mapOpen, setMapOpen] = useState(false)
+  const [payment, setPayment] = useState<string>(PAYMENT_METHODS[0].id)
 
   return (
     <div className={styles.phone}>
@@ -74,11 +102,13 @@ export default function Checkout({
         <section className={styles.card}>
           <h2 className={styles.cardTitle}>2. Alamat penerima</h2>
           <p className={styles.addrName}>Nadia Putri • 0812 3456 7890</p>
-          <p className={styles.addrText}>
-            Jl. Kayu Putih Raya No. 18, Pulo Gadung, Jakarta Timur 13260
-          </p>
-          <button type="button" className={styles.secondaryBtn}>
-            Ubah alamat
+          <p className={styles.addrText}>{address}</p>
+          <button
+            type="button"
+            className={styles.secondaryBtn}
+            onClick={() => setMapOpen(true)}
+          >
+            Pilih alamat di peta
           </button>
         </section>
 
@@ -96,11 +126,27 @@ export default function Checkout({
         {/* 4. Pilih pembayaran */}
         <section className={styles.card}>
           <h2 className={styles.cardTitle}>4. Pilih pembayaran</h2>
-          <div className={styles.option}>
-            <p className={styles.optionTitle}>● BCA Virtual Account</p>
-            <p className={styles.optionMeta}>
-              Transfer melalui aplikasi atau ATM BCA.
-            </p>
+          <div className={styles.payList}>
+            {PAYMENT_METHODS.map((m) => {
+              const active = payment === m.id
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={`${styles.payOption} ${active ? styles.payActive : ''}`}
+                  onClick={() => setPayment(m.id)}
+                  aria-pressed={active}
+                >
+                  <span className={styles.payRadio} aria-hidden="true">
+                    {active ? '●' : '○'}
+                  </span>
+                  <span className={styles.payInfo}>
+                    <span className={styles.payName}>{m.name}</span>
+                    <span className={styles.payDesc}>{m.desc}</span>
+                  </span>
+                </button>
+              )
+            })}
           </div>
           <p className={styles.note}>
             Petunjuk pembayaran muncul setelah pesanan dibuat.
@@ -152,6 +198,18 @@ export default function Checkout({
           </p>
         </section>
       </main>
+
+      {mapOpen && (
+        <AddressMapPicker
+          initial={coords}
+          onCancel={() => setMapOpen(false)}
+          onConfirm={(addr) => {
+            setAddress(addr.label)
+            setCoords(addr)
+            setMapOpen(false)
+          }}
+        />
+      )}
     </div>
   )
 }

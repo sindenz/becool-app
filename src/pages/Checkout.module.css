@@ -211,6 +211,61 @@
   line-height: 1.45;
 }
 
+/* Metode pembayaran */
+.payList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.payOption:hover {
+  border-color: var(--accent-blue);
+}
+
+.payActive {
+  background: var(--highlight);
+  border-color: var(--accent-blue);
+}
+
+.payRadio {
+  color: var(--accent-blue);
+  font-size: 15px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.payInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.payName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.payDesc {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
 /* Ringkasan pembayaran */
 .summaryRow {
   display: flex;

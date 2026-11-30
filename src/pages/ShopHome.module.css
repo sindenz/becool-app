@@ -34,45 +34,7 @@
   text-decoration: underline;
 }
 
-/* Mode edit alamat */
-.addressEdit {
-  display: flex;
-  gap: 8px;
-  width: 350px;
-  align-items: center;
-}
 
-.addressInput {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 12px;
-  font-size: 13px;
-  font-family: inherit;
-  color: var(--text-primary);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  outline: none;
-}
-
-.addressInput:focus {
-  border-color: var(--accent-blue);
-}
-
-.addressSave {
-  flex-shrink: 0;
-  padding: 10px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--accent-blue);
-  border-radius: 10px;
-  transition: filter 0.15s ease;
-}
-
-.addressSave:hover {
-  filter: brightness(0.94);
-}
 
 /* Hero / pengantar singkat */
 .hero {

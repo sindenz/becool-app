@@ -1,6 +1,7 @@
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
   padding: 20px;
   background: var(--surface);
   width: 390px;
@@ -8,20 +9,48 @@
 }
 
 .logo {
-  width: 220px;
   font-size: 22px;
   font-weight: 700;
   line-height: 1.45;
 }
 
 .cart {
-  width: 130px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.45;
-  text-align: left;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--accent-blue);
+  transition: background 0.15s ease, transform 0.1s ease;
 }
 
 .cart:hover {
-  text-decoration: underline;
+  background: var(--highlight);
+}
+
+.cart:active {
+  transform: scale(0.92);
+}
+
+.cartIcon {
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--surface);
 }

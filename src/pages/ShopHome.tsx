@@ -3,6 +3,9 @@ import Header from '../components/Header'
 import CategoryChips from '../components/CategoryChips'
 import ProductCard from '../components/ProductCard'
 import BottomNav from '../components/BottomNav'
+import AddressMapPicker, {
+  type PickedAddress,
+} from '../components/AddressMapPicker'
 import { products, type CategoryFilter, type Product } from '../data/products'
 import styles from './ShopHome.module.css'
 
@@ -36,16 +39,10 @@ export default function ShopHome({
 }: ShopHomeProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('Semua')
   const [query, setQuery] = useState('')
-  // Alamat tujuan pengiriman — bisa diubah customer.
+  // Alamat tujuan pengiriman — dipilih customer lewat peta nyata.
   const [address, setAddress] = useState('Jakarta Timur')
-  const [editingAddress, setEditingAddress] = useState(false)
-  const [addressDraft, setAddressDraft] = useState(address)
-
-  function saveAddress() {
-    const trimmed = addressDraft.trim()
-    if (trimmed) setAddress(trimmed)
-    setEditingAddress(false)
-  }
+  const [coords, setCoords] = useState<PickedAddress | null>(null)
+  const [mapOpen, setMapOpen] = useState(false)
 
   const visibleProducts = useMemo(() => {
     return products.filter((p) => {
@@ -63,48 +60,17 @@ export default function ShopHome({
       <Header cartCount={cartCount} onCartClick={onOpenCart} />
 
       <main className={styles.content}>
-        {editingAddress ? (
-          <div className={styles.addressEdit}>
-            <input
-              className={styles.addressInput}
-              type="text"
-              value={addressDraft}
-              onChange={(e) => setAddressDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') saveAddress()
-                if (e.key === 'Escape') {
-                  setAddressDraft(address)
-                  setEditingAddress(false)
-                }
-              }}
-              placeholder="Masukkan alamat tujuan"
-              aria-label="Alamat tujuan pengiriman"
-              autoFocus
-            />
-            <button
-              type="button"
-              className={styles.addressSave}
-              onClick={saveAddress}
-            >
-              Simpan
-            </button>
-          </div>
-        ) : (
-          <p className={styles.deliverTo}>
-            Dikirim ke {address}
-            {'\u00a0\u00a0·\u00a0\u00a0'}
-            <button
-              type="button"
-              className={styles.deliverChange}
-              onClick={() => {
-                setAddressDraft(address)
-                setEditingAddress(true)
-              }}
-            >
-              Ubah
-            </button>
-          </p>
-        )}
+        <p className={styles.deliverTo}>
+          Dikirim ke {address}
+          {'\u00a0\u00a0·\u00a0\u00a0'}
+          <button
+            type="button"
+            className={styles.deliverChange}
+            onClick={() => setMapOpen(true)}
+          >
+            Ubah di peta
+          </button>
+        </p>
 
         <section className={styles.hero}>
           <h1 className={styles.heroTitle}>
@@ -188,6 +154,18 @@ export default function ShopHome({
           else if (item === 'Keranjang') onOpenCart?.()
         }}
       />
+
+      {mapOpen && (
+        <AddressMapPicker
+          initial={coords}
+          onCancel={() => setMapOpen(false)}
+          onConfirm={(addr) => {
+            setAddress(addr.label)
+            setCoords(addr)
+            setMapOpen(false)
+          }}
+        />
+      )}
     </div>
   )
 }

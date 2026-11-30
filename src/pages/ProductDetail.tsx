@@ -19,8 +19,8 @@ export default function ProductDetail({
   onBack,
   onAddToCart,
 }: ProductDetailProps) {
-  // Jumlah awal 12 kemasan (sesuai Figma node 23:117).
-  const [qty, setQty] = useState(12)
+  // Jumlah awal 1 kemasan.
+  const [qty, setQty] = useState(1)
 
   const tiers = tiersForProduct(product)
   const activeTier = useMemo(() => tierForQty(product, qty), [product, qty])
