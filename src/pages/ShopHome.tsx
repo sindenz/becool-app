@@ -11,6 +11,9 @@ import styles from './ShopHome.module.css'
 
 interface ShopHomeProps {
   cartCount?: number
+  address: string
+  coords: PickedAddress | null
+  onPickAddress: (addr: PickedAddress) => void
   onViewProduct?: (product: Product) => void
   onOpenWholesale?: () => void
   onOpenCart?: () => void
@@ -33,15 +36,15 @@ function chunkPairs<T>(items: T[]): T[][] {
 
 export default function ShopHome({
   cartCount = 0,
+  address,
+  coords,
+  onPickAddress,
   onViewProduct,
   onOpenWholesale,
   onOpenCart,
 }: ShopHomeProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('Semua')
   const [query, setQuery] = useState('')
-  // Alamat tujuan pengiriman — dipilih customer lewat peta nyata.
-  const [address, setAddress] = useState('Jakarta Timur')
-  const [coords, setCoords] = useState<PickedAddress | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
 
   const visibleProducts = useMemo(() => {
@@ -160,8 +163,7 @@ export default function ShopHome({
           initial={coords}
           onCancel={() => setMapOpen(false)}
           onConfirm={(addr) => {
-            setAddress(addr.label)
-            setCoords(addr)
+            onPickAddress(addr)
             setMapOpen(false)
           }}
         />

@@ -5,6 +5,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Wholesale from './pages/Wholesale'
 import { tierForQty, type CartItem, type Product } from './data/products'
+import type { PickedAddress } from './components/AddressMapPicker'
 
 type Route =
   | { name: 'home' }
@@ -18,6 +19,14 @@ export default function App() {
   // Keranjang menampung banyak produk berbeda. Dipisah dari rute agar tombol
   // "Keranjang" di header/nav bisa membuka halaman keranjang kapan saja.
   const [cartItems, setCartItems] = useState<CartItem[]>([])
+  // Alamat pengiriman — SATU sumber dipakai bersama Beranda & Checkout.
+  const [address, setAddress] = useState('Jakarta Timur')
+  const [coords, setCoords] = useState<PickedAddress | null>(null)
+
+  function handlePickAddress(addr: PickedAddress) {
+    setAddress(addr.label)
+    setCoords(addr)
+  }
 
   // Tambah/gabung item. Produk sama → qty diganti (bukan ditumpuk) karena
   // jumlah dipilih di halaman Detail; produk baru → ditambahkan sebagai baris.
@@ -69,6 +78,9 @@ export default function App() {
     return (
       <Checkout
         items={cartItems}
+        address={address}
+        coords={coords}
+        onPickAddress={handlePickAddress}
         onBack={() => setRoute({ name: 'cart' })}
         onEditCart={() => setRoute({ name: 'cart' })}
         onPlaceOrder={() => {
@@ -91,6 +103,9 @@ export default function App() {
   return (
     <ShopHome
       cartCount={cartItems.length}
+      address={address}
+      coords={coords}
+      onPickAddress={handlePickAddress}
       onViewProduct={(product) => setRoute({ name: 'detail', product })}
       onOpenWholesale={() => setRoute({ name: 'wholesale' })}
       onOpenCart={() => setRoute({ name: 'cart' })}

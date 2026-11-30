@@ -12,7 +12,9 @@ import styles from './Checkout.module.css'
 
 interface CheckoutProps {
   items: CartItem[]
-  initialAddress?: string
+  address: string
+  coords: PickedAddress | null
+  onPickAddress: (addr: PickedAddress) => void
   onBack?: () => void
   onEditCart?: () => void
   onPlaceOrder?: (total: number) => void
@@ -34,7 +36,9 @@ const PAYMENT_METHODS: PayMethod[] = [
 
 export default function Checkout({
   items,
-  initialAddress,
+  address,
+  coords,
+  onPickAddress,
   onBack,
   onEditCart,
   onPlaceOrder,
@@ -43,11 +47,6 @@ export default function Checkout({
   const subtotal = items.reduce((s, it) => s + it.subtotal, 0)
   const total = subtotal + SHIPPING_COST + COLD_PACK_COST
 
-  const [address, setAddress] = useState<string>(
-    initialAddress ||
-      'Jl. Kayu Putih Raya No. 18, Pulo Gadung, Jakarta Timur 13260',
-  )
-  const [coords, setCoords] = useState<PickedAddress | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
   const [payment, setPayment] = useState<string>(PAYMENT_METHODS[0].id)
 
@@ -204,8 +203,7 @@ export default function Checkout({
           initial={coords}
           onCancel={() => setMapOpen(false)}
           onConfirm={(addr) => {
-            setAddress(addr.label)
-            setCoords(addr)
+            onPickAddress(addr)
             setMapOpen(false)
           }}
         />
